@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Zymova — Coming Soon</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:opsz,wght@9..40,200;9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --teal: #1D9E75;
+    --teal-dark: #085041;
+    --teal-mid: #0F6E56;
+    --teal-light: #9FE1CB;
+    --teal-pale: #E1F5EE;
+    --cream: #F8F6F1;
+    --charcoal: #1A1A1A;
+    --gray: #888780;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html, body {
+    height: 100%;
+    background: var(--cream);
+    color: var(--charcoal);
+    font-family: var(--sans);
+    overflow-x: hidden;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 2rem;
+  }
+
+  /* subtle background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--teal-pale) 1px, transparent 1px),
+      linear-gradient(90deg, var(--teal-pale) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 560px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  /* wordmark */
+  .wordmark {
+    font-family: var(--serif);
+    font-size: clamp(64px, 12vw, 96px);
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    color: var(--charcoal);
+    line-height: 1;
+    opacity: 0;
+    animation: fadeUp 0.9s cubic-bezier(.22,1,.36,1) 0.1s forwards;
+  }
+
+  .tagline-line {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 10px;
+    opacity: 0;
+    animation: fadeUp 0.9s cubic-bezier(.22,1,.36,1) 0.25s forwards;
+  }
+  .tagline-line::before, .tagline-line::after {
+    content: '';
+    flex: 1;
+    height: 0.5px;
+    background: var(--teal);
+    opacity: 0.5;
+  }
+  .tagline {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gray);
+    white-space: nowrap;
+  }
+
+  /* coming soon text */
+  .coming-soon {
+    margin-top: 48px;
+    font-family: var(--serif);
+    font-size: clamp(13px, 3vw, 15px);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--teal);
+    letter-spacing: 0.08em;
+    opacity: 0;
+    animation: fadeUp 0.9s cubic-bezier(.22,1,.36,1) 0.4s forwards;
+  }
+
+  /* countdown */
+  .countdown {
+    margin-top: 20px;
+    display: flex;
+    gap: 24px;
+    opacity: 0;
+    animation: fadeUp 0.9s cubic-bezier(.22,1,.36,1) 0.55s forwards;
+  }
+  .unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .unit-num {
+    font-family: var(--serif);
+    font-size: clamp(40px, 8vw, 56px);
+    font-weight: 300;
+    color: var(--charcoal);
+    line-height: 1;
+    min-width: 64px;
+    text-align: center;
+  }
+  .unit-label {
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gray);
+  }
+  .unit-sep {
+    font-family: var(--serif);
+    font-size: 40px;
+    font-weight: 300;
+    color: var(--teal-light);
+    line-height: 1;
+    align-self: flex-start;
+    padding-top: 6px;
+  }
+
+  /* divider */
+  .divider {
+    width: 40px;
+    height: 0.5px;
+    background: var(--teal);
+    opacity: 0.4;
+    margin-top: 40px;
+    opacity: 0;
+    animation: fadeIn 0.9s ease 0.7s forwards;
+  }
+
+  /* email signup */
+  .signup-label {
+    margin-top: 32px;
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--gray);
+    letter-spacing: 0.06em;
+    text-align: center;
+    opacity: 0;
+    animation: fadeUp 0.9s cubic-bezier(.22,1,.36,1) 0.75s forwards;
+  }
+
+  .signup-form {
+    margin-top: 14px;
+    display: flex;
+    width: 100%;
+    max-width: 400px;
+    border: 0.5px solid rgba(29,158,117,0.35);
+    border-radius: 3px;
+    overflow: hidden;
+    background: white;
+    opacity: 0;
+    animation: fadeUp 0.9s cubic-bezier(.22,1,.36,1) 0.85s forwards;
+  }
+
+  .signup-form input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 14px 18px;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--charcoal);
+    letter-spacing: 0.03em;
+  }
+  .signup-form input::placeholder {
+    color: var(--gray);
+    opacity: 0.7;
+  }
+
+  .signup-btn {
+    border: none;
+    background: var(--teal);
+    color: white;
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 14px 22px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    white-space: nowrap;
+  }
+  .signup-btn:hover { background: var(--teal-mid); }
+
+  .success-msg {
+    display: none;
+    margin-top: 10px;
+    font-family: var(--sans);
+    font-size: 12px;
+    color: var(--teal);
+    letter-spacing: 0.06em;
+    text-align: center;
+  }
+
+  /* footer micro */
+  .footer {
+    margin-top: 56px;
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    opacity: 0;
+    animation: fadeIn 1s ease 1.1s forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 0.6; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="wordmark">Zymova</div>
+
+  <div class="tagline-line">
+    <span class="tagline">Gut Wellness</span>
+  </div>
+
+  <div class="coming-soon">Something good is coming.</div>
+
+  <div class="countdown">
+    <div class="unit">
+      <div class="unit-num" id="days">00</div>
+      <div class="unit-label">Days</div>
+    </div>
+    <div class="unit-sep">·</div>
+    <div class="unit">
+      <div class="unit-num" id="hours">00</div>
+      <div class="unit-label">Hours</div>
+    </div>
+    <div class="unit-sep">·</div>
+    <div class="unit">
+      <div class="unit-num" id="mins">00</div>
+      <div class="unit-label">Mins</div>
+    </div>
+    <div class="unit-sep">·</div>
+    <div class="unit">
+      <div class="unit-num" id="secs">00</div>
+      <div class="unit-label">Secs</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="signup-label">Be the first to know when we launch.</div>
+  <div class="signup-form">
+    <input type="email" id="email-input" placeholder="your@email.com"/>
+    <button class="signup-btn" onclick="handleSignup()">Notify me</button>
+  </div>
+  <div class="success-msg" id="success-msg">✓ &nbsp;You're on the list. We'll be in touch.</div>
+
+  <div class="footer">Made in India · FSSAI Certified</div>
+
+</div>
+
+<script>
+  // Set your launch date here
+  const LAUNCH = new Date('2025-09-01T00:00:00');
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+
+  function tick() {
+    const now = new Date();
+    const diff = LAUNCH - now;
+    if (diff <= 0) {
+      document.getElementById('days').textContent = '00';
+      document.getElementById('hours').textContent = '00';
+      document.getElementById('mins').textContent = '00';
+      document.getElementById('secs').textContent = '00';
+      return;
+    }
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    document.getElementById('days').textContent  = pad(d);
+    document.getElementById('hours').textContent = pad(h);
+    document.getElementById('mins').textContent  = pad(m);
+    document.getElementById('secs').textContent  = pad(s);
+  }
+
+  tick();
+  setInterval(tick, 1000);
+
+  function handleSignup() {
+    const val = document.getElementById('email-input').value.trim();
+    if (!val || !val.includes('@')) {
+      document.getElementById('email-input').style.borderBottom = '1px solid #e05';
+      return;
+    }
+    document.querySelector('.signup-form').style.display = 'none';
+    document.getElementById('success-msg').style.display = 'block';
+  }
+</script>
+</body>
+</html>
